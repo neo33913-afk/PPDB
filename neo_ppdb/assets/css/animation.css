@@ -1,0 +1,49 @@
+/* assets/css/animation.css
+   Animasi ringan. Semua animasi dimatikan untuk pengguna yang memilih
+   "kurangi gerakan" di sistem operasinya. */
+
+@keyframes naik-masuk {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes muncul {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes membesar {
+    from { opacity: 0; transform: scale(.6); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+/* Animasi saat halaman dibuka */
+.hero .label, .hero h1, .hero p, .hero-aksi { animation: naik-masuk .6s ease both; }
+.hero h1 { animation-delay: .08s; }
+.hero p { animation-delay: .16s; }
+.hero-aksi { animation-delay: .24s; }
+
+.halaman .judul-halaman, .form-kartu, .sukses-kepala { animation: naik-masuk .5s ease both; }
+.ikon-sukses { animation: membesar .5s cubic-bezier(.2, 1.4, .4, 1) .15s both; }
+.alert { animation: muncul .3s ease both; }
+
+/* Muncul saat digulir (class .tampak ditambahkan oleh main.js).
+   Hanya aktif jika JavaScript berjalan (class .js di <html>), supaya tanpa JS konten tetap terlihat. */
+.js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
+.js .reveal.tampak { opacity: 1; transform: none; }
+.js .reveal:nth-child(2) { transition-delay: .08s; }
+.js .reveal:nth-child(3) { transition-delay: .16s; }
+.js .reveal:nth-child(4) { transition-delay: .24s; }
+
+/* Gerak halus pada kartu */
+.kartu { transition: transform .2s ease, box-shadow .2s ease; }
+.kartu:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(18, 48, 92, .16); }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+    .js .reveal { opacity: 1; transform: none; }
+}

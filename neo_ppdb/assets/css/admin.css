@@ -1,0 +1,35 @@
+/* assets/css/admin.css
+   Gaya SEMENTARA halaman admin agar backend bisa diuji.
+   Akan diganti desain final di Tahap 6. */
+
+body { font-family: Arial, sans-serif; margin: 0; background: #f7f8fa; color: #222; }
+main { max-width: 960px; margin: 0 auto; padding: 20px 16px; }
+
+.menu { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; padding: 12px 16px; background: #0b2545; }
+.menu a { color: #fff; text-decoration: none; }
+.menu form { margin-left: auto; }
+
+.pesan { max-width: 928px; margin: 14px auto 0; padding: 10px; border: 1px solid #ccc; }
+.success { background: #d1e7dd; } .danger { background: #f8d7da; }
+.warning { background: #fff3cd; } .info { background: #cff4fc; }
+
+.tabel-gulir { overflow-x: auto; }
+table.data { border-collapse: collapse; width: 100%; background: #fff; }
+table.data th, table.data td { border: 1px solid #ccc; padding: 8px; text-align: left; vertical-align: top; }
+table.data th { background: #eef1f5; }
+table.data td.label { width: 32%; font-weight: bold; background: #f5f5f5; }
+
+form.inline { display: inline; margin: 0; }
+form.cari { display: flex; gap: 8px; margin: 14px 0; }
+form.cari input { flex: 1; padding: 8px; }
+
+label { display: block; margin-top: 12px; font-weight: bold; }
+label.pilihan { font-weight: normal; }
+input[type=text], input[type=tel], input[type=date], input[type=password], select, textarea {
+    width: 100%; box-sizing: border-box; padding: 8px; margin-top: 4px;
+}
+.error { color: #b00020; font-size: 14px; margin-top: 2px; }
+
+button, a.tombol { padding: 8px 14px; cursor: pointer; }
+.halaman { margin: 14px 0; display: flex; gap: 14px; align-items: center; }
+.kartu { background: #fff; border: 1px solid #ccc; padding: 14px; margin: 14px 0; }
